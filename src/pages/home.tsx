@@ -7,12 +7,12 @@ import { Seo } from "@/components/seo";
 
 const SLIDES = [
   {
-    img: "images/hero-bg.png",
+    img: "images/hero-bg.webp",
     heading: <>Precise Expertise.<br /><span className="text-primary">Human Perspective.</span></>,
     sub: "Step into the private office of a partner who has solved every financial problem you'll ever face. We deliver uncompromising accuracy with genuine care for your business health.",
   },
   {
-    img: "images/hero1-bg.png",
+    img: "images/hero1-bg.webp",
     heading: <>Excellence Recognized.<br /><span className="text-primary">Futures Elevated.</span></>,
     sub: "Honoring our leaders and partners for their invaluable contributions to advancing excellence in our services.",
   },
