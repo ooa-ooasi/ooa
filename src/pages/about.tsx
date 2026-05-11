@@ -8,35 +8,35 @@ export function About() {
       name: "Wilfredo Uy",
       title: "Managing Partner",
       desc: "\"Fred\" A seasoned finance professional. He began his career at Golay Buchel Philippines Incorporated, a Swiss manufacturing company, as their accountant. He then transitioned to Extraordinary Development Corporation, where he first led the Customer Management group, overseeing client account status. He later headed their Financial Accounting Section. Fred is a Certified Public Accountant and a graduate of De La Salle University, where he earned his Bachelor of Science in Commerce degree, majoring in Accounting.",
-      img: "/team-1.png",
+      img: "/public/images/team-1.png",
       creds: "CPA, MBA"
     },
     {
       name: "Maila M. Paredes",
       title: "Senior Partner",
       desc: "\"Myla\", is a highly experienced auditing professional. Before becoming a partner in 2005, she honed her skills at SGV & Company, CPAs, where she gained five years of valuable auditing experience. She then established and led the Internal Audit Department at Extraordinary Development Corporation for nearly six years. Mai also provided project consultancy to BPO International Inc. A consistent high-achiever, she graduated Cum Laude from the Polytechnic University of the Philippines in 1991 and passed the CPA board exam that same year. She furthered her professional development by completing the Executive Training Program sponsored by EDC in 1999.",
-      img: "/team-2.png",
+      img: "/public/images/team-2.png",
       creds: "CPA"
     },
     {
       name: "Laarni M. Aquino",
       title: "Senior Partner",
       desc: "\"Arni\", is a seasoned auditing professional. She began her career in 2007 at the firm, quickly rising through the ranks from audit associate to audit manager in just six years, gaining extensive audit experience. In 2013, she became a Junior Partner. Before joining the firm, Arni served as Comptroller at Royal Accent Group of Companies for four years. She graduated Cum Laude from the Polytechnic University of the Philippines in 2002 and passed the CPA board exam later that year.",
-      img: "/team-4.png",
+      img: "/public/images/team-4.png",
       creds: "CPA"
     },
     {
       name: "Domingo S. Vitales, Jr.",
       title: "Senior Partner",
       desc: "\"Jayar\", is a experienced auditing professional. He began his audit career with the firm in June 2006, working his way up from Audit Associate to Audit Manager while handling a variety of clients. After gaining over nine years of valuable experience, he was promoted to Junior Partner in 2016. Jayar graduated from Central Luzon State University (CLSU) in April 2005 and passed the CPA board exam in May 2006.",
-      img: "/team-3.png",
+      img: "/public/images/team-3.png",
       creds: "CPA"
     },
     {
       name: "Junabelle M. Angeles",
       title: "Junior Partner",
       desc: "\"Juna\", a rising star in the auditing field. She joined the firm as a junior auditor in December 2015 and quickly advanced, achieving the position of Junior Partner in May 2022. Junabelle graduated Cum Laude from Batangas State University ARASOF Campus in April 2015 and passed the CPA Board Examination that October.",
-      img: "/team-2.png",
+      img: "/public/images/team-2.png",
       creds: "CPA"
     },    
   ];
