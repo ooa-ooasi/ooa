@@ -1,4 +1,4 @@
-import{j as e,S as n,m as i,z as s}from"./index-3rZ13COi.js";const a=[{title:"Who We Are",content:`OO & Associates is a Certified Public Accounting (CPA) firm based in the Philippines. We operate this website at ooassociates.com to provide information about our professional services and to allow prospective and existing clients to contact us.
+import{j as e,S as n,m as i,z as s}from"./index-CuVjJADB.js";const a=[{title:"Who We Are",content:`OO & Associates is a Certified Public Accounting (CPA) firm based in the Philippines. We operate this website at ooassociates.com to provide information about our professional services and to allow prospective and existing clients to contact us.
 
 For questions about this policy, contact us at: admin@ooassociates.com | +632-8893-7216`},{title:"What Information We Collect",content:`We may collect the following types of information:
 

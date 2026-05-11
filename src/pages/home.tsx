@@ -178,19 +178,19 @@ export function Home() {
 
         {/* Dot indicators */}
         <div className="absolute bottom-8 left-1/2 -translate-x-1/2 z-20 flex gap-2">
-          {SLIDES.map((_, i) => (
-            <button
-              key={i}
-              onClick={() => goTo(i)}
-              aria-label={`Go to slide ${i + 1}`}
-              className="flex items-center justify-center w-8 h-8"
-            >
-              <span className={`h-2 rounded-full transition-all duration-300 block ${
-                i === current ? "bg-primary w-8" : "bg-white/40 w-2 group-hover:bg-white/70"
-              }`} />
-            </button>
-          ))}
-        </div>
+  {SLIDES.map((_, i) => (
+    <button
+      key={i}
+      onClick={() => goTo(i)}
+      aria-label={`Go to slide ${i + 1}`}
+      className="flex items-center justify-center w-8 h-8"
+    >
+      <span className={`h-2 rounded-full transition-all duration-300 block ${
+        i === current ? "bg-primary w-8" : "bg-white/40 w-2 hover:bg-white/70"
+      }`} />
+    </button>
+  ))}
+</div>
       </section>
 
       {/* Trust Signals Section */}
