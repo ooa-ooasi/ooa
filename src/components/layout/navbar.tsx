@@ -37,7 +37,7 @@ export function Navbar() {
       <div className="container mx-auto px-4 md:px-6">
         <div className="flex items-center justify-between">
           <Link href="/" className="flex items-center gap-2 z-50">
-            <img src="/logo.png" alt="OO & Associates logo" className="w-9 h-9 object-contain" />
+            <img src="images/logo.png" alt="OO & Associates logo" className="w-9 h-9 object-contain" />
             <span className={`font-bold text-xl tracking-tight transition-colors duration-300 ${
               isScrolled
                 ? "text-foreground"

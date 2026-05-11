@@ -8,7 +8,7 @@ export function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-4 gap-12 md:gap-8">
           <div className="col-span-1 md:col-span-1">
             <Link href="/" className="flex items-center gap-2 mb-6 inline-block">
-              <img src="/logo.png" alt="OO & Associates logo" className="w-9 h-9 object-contain" />
+              <img src="images/logo.png" alt="OO & Associates logo" className="w-9 h-9 object-contain" />
               <span className="font-bold text-xl tracking-tight text-white">
                 OO & Associates
               </span>
