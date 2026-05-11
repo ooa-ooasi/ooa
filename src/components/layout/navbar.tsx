@@ -75,7 +75,7 @@ export function Navbar() {
               size="icon"
               onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
               className={`rounded-full ${!isScrolled && location === "/" ? "text-white hover:text-white hover:bg-white/20" : ""}`}
-              data-testid="btn-theme-toggle"
+              data-testid="btn-theme-toggle" aria-label="Toggle theme"
             >
               {theme === "dark" ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />}
             </Button>

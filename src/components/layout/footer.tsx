@@ -66,10 +66,10 @@ export function Footer() {
               </li>
             </ul>
             <div className="flex items-center gap-4 mt-6">
-              <a href="https://www.facebook.com/cpa.ooa" target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-white/70 hover:bg-primary hover:text-primary-foreground transition-colors" data-testid="social-fb">
+              <a href="https://www.facebook.com/cpa.ooa" target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-white/70 hover:bg-primary hover:text-primary-foreground transition-colors" data-testid="social-fb" aria-label="Visit our Facebook page">
                 <Facebook size={18} />
               </a>
-              <a href="https://ph.linkedin.com/company/oo-associates-cpa-s" target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-white/70 hover:bg-primary hover:text-primary-foreground transition-colors" data-testid="social-in">
+              <a href="https://ph.linkedin.com/company/oo-associates-cpa-s" target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-white/70 hover:bg-primary hover:text-primary-foreground transition-colors" data-testid="social-in" aria-label="Visit our LinkedIn page">
                 <Linkedin size={18} />
               </a>
             </div>
