@@ -108,7 +108,7 @@ export function Home() {
                 </p>
                 <div className="flex flex-wrap items-center gap-4">
                   <Link href="/contact">
-                    <Button size="lg" className="rounded-full px-8 text-base font-semibold h-14" data-testid="btn-hero-contact">
+                    <Button size="lg" className="rounded-full px-8 text-base font-semibold h-14 text-black" data-testid="btn-hero-contact">
                       Schedule a Consultation
                     </Button>
                   </Link>

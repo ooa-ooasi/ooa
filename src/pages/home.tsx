@@ -154,7 +154,7 @@ export function Home() {
               </p>
               <div className="flex flex-wrap items-center gap-4">
                 <Link href="/contact">
-                  <Button size="lg" className="rounded-full px-8 text-base font-semibold h-14" data-testid="btn-hero-contact">
+                  <Button size="lg" className="rounded-full px-8 text-base font-semibold h-14 text-black" data-testid="btn-hero-contact">
                     Schedule a Consultation
                   </Button>
                 </Link>
@@ -183,10 +183,12 @@ export function Home() {
               key={i}
               onClick={() => goTo(i)}
               aria-label={`Go to slide ${i + 1}`}
-              className={`h-2 rounded-full transition-all duration-300 ${
-                i === current ? "bg-primary w-8" : "bg-white/40 w-2 hover:bg-white/70"
-              }`}
-            />
+              className="flex items-center justify-center w-8 h-8"
+            >
+              <span className={`h-2 rounded-full transition-all duration-300 block ${
+                i === current ? "bg-primary w-8" : "bg-white/40 w-2 group-hover:bg-white/70"
+              }`} />
+            </button>
           ))}
         </div>
       </section>
