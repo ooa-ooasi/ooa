@@ -75,12 +75,16 @@ export function Navbar() {
               size="icon"
               onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
               className={`rounded-full ${!isScrolled && location === "/" ? "text-white hover:text-white hover:bg-white/20" : ""}`}
-              data-testid="btn-theme-toggle" aria-label="Toggle theme"
+              data-testid="btn-theme-toggle"
+              aria-label="Toggle theme"
             >
               {theme === "dark" ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />}
             </Button>
             <Link href="/contact">
-              <Button className="rounded-full px-6 font-semibold" data-testid="btn-nav-contact">
+              <Button
+                className="rounded-full px-6 font-semibold text-black"
+                data-testid="btn-nav-contact"
+              >
                 Consult With Us
               </Button>
             </Link>
@@ -93,6 +97,7 @@ export function Navbar() {
               size="icon"
               onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
               className={!isScrolled && location === "/" && !mobileMenuOpen ? "text-white" : ""}
+              aria-label="Toggle theme"
             >
               {theme === "dark" ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />}
             </Button>
@@ -100,6 +105,7 @@ export function Navbar() {
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
               className={!isScrolled && location === "/" && !mobileMenuOpen ? "text-white" : "text-foreground"}
               data-testid="btn-mobile-menu"
+              aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
             >
               {mobileMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
             </button>
@@ -125,7 +131,7 @@ export function Navbar() {
             ))}
             <div className="pt-6 mt-6 border-t border-border">
               <Link href="/contact" onClick={() => setMobileMenuOpen(false)}>
-                <Button className="w-full rounded-full" size="lg">
+                <Button className="w-full rounded-full text-black font-semibold" size="lg">
                   Consult With Us
                 </Button>
               </Link>

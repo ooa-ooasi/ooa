@@ -13,70 +13,84 @@ export function Footer() {
                 OO & Associates
               </span>
             </Link>
-            <p className="text-secondary-foreground/70 text-sm leading-relaxed max-w-xs">
+            <p className="text-white/80 text-sm leading-relaxed max-w-xs">
               Humanizing financial expertise. We are a trusted CPA firm providing precise, reliable, and deeply cared-for financial solutions to businesses in the Philippines.
             </p>
           </div>
 
           <div>
-            <h4 className="font-semibold text-white mb-6">Quick Links</h4>
+            <h3 className="font-semibold text-white mb-6">Quick Links</h3>
             <ul className="space-y-4 text-sm">
               <li>
-                <Link href="/" className="text-secondary-foreground/70 hover:text-primary transition-colors">Home</Link>
+                <Link href="/" className="text-white/80 hover:text-primary transition-colors">Home</Link>
               </li>
               <li>
-                <Link href="/about" className="text-secondary-foreground/70 hover:text-primary transition-colors">About Us</Link>
+                <Link href="/about" className="text-white/80 hover:text-primary transition-colors">About Us</Link>
               </li>
               <li>
-                <Link href="/services" className="text-secondary-foreground/70 hover:text-primary transition-colors">Services</Link>
+                <Link href="/services" className="text-white/80 hover:text-primary transition-colors">Services</Link>
               </li>
               <li>
-                <Link href="/resources" className="text-secondary-foreground/70 hover:text-primary transition-colors">Resources</Link>
+                <Link href="/resources" className="text-white/80 hover:text-primary transition-colors">Resources</Link>
               </li>
               <li>
-                <Link href="/contact" className="text-secondary-foreground/70 hover:text-primary transition-colors">Contact</Link>
+                <Link href="/contact" className="text-white/80 hover:text-primary transition-colors">Contact</Link>
               </li>
             </ul>
           </div>
 
           <div>
-            <h4 className="font-semibold text-white mb-6">Our Services</h4>
+            <h3 className="font-semibold text-white mb-6">Our Services</h3>
             <ul className="space-y-4 text-sm">
-              <li className="text-secondary-foreground/70">Audit & Assurance</li>
-              <li className="text-secondary-foreground/70">Tax & Corporate Services</li>
-              <li className="text-secondary-foreground/70">Advisory</li>
-              <li className="text-secondary-foreground/70">Other Services</li>
+              <li className="text-white/80">Audit & Assurance</li>
+              <li className="text-white/80">Tax & Corporate Services</li>
+              <li className="text-white/80">Advisory</li>
+              <li className="text-white/80">Other Services</li>
             </ul>
           </div>
 
           <div>
-            <h4 className="font-semibold text-white mb-6">Contact Us</h4>
+            <h3 className="font-semibold text-white mb-6">Contact Us</h3>
             <ul className="space-y-4 text-sm">
-              <li className="text-secondary-foreground/70">
-                <span className="block text-white/50 text-xs mb-1">Phone</span>
+              <li className="text-white/80">
+                <span className="block text-white/60 text-xs mb-1">Phone</span>
                 +632-8893-7216
               </li>
-              <li className="text-secondary-foreground/70">
-                <span className="block text-white/50 text-xs mb-1">Office Hours</span>
+              <li className="text-white/80">
+                <span className="block text-white/60 text-xs mb-1">Office Hours</span>
                 Mon-Sat 08:00 - 17:00
               </li>
-              <li className="text-secondary-foreground/70">
-                <span className="block text-white/50 text-xs mb-1">Email</span>
+              <li className="text-white/80">
+                <span className="block text-white/60 text-xs mb-1">Email</span>
                 admin@ooassociates.com
               </li>
             </ul>
             <div className="flex items-center gap-4 mt-6">
-              <a href="https://www.facebook.com/cpa.ooa" target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-white/70 hover:bg-primary hover:text-primary-foreground transition-colors" data-testid="social-fb" aria-label="Visit our Facebook page">
+              <a
+                href="https://www.facebook.com/cpa.ooa"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-white/80 hover:bg-primary hover:text-primary-foreground transition-colors"
+                data-testid="social-fb"
+                aria-label="Visit our Facebook page"
+              >
                 <Facebook size={18} />
               </a>
-              <a href="https://ph.linkedin.com/company/oo-associates-cpa-s" target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-white/70 hover:bg-primary hover:text-primary-foreground transition-colors" data-testid="social-in" aria-label="Visit our LinkedIn page">
+              <a
+                href="https://ph.linkedin.com/company/oo-associates-cpa-s"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-white/80 hover:bg-primary hover:text-primary-foreground transition-colors"
+                data-testid="social-in"
+                aria-label="Visit our LinkedIn page"
+              >
                 <Linkedin size={18} />
               </a>
             </div>
           </div>
         </div>
 
-        <div className="mt-16 pt-8 border-t border-white/10 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-secondary-foreground/50">
+        <div className="mt-16 pt-8 border-t border-white/10 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-white/70">
           <p>&copy; {new Date().getFullYear()} OO & Associates. All rights reserved.</p>
           <div className="flex items-center gap-4">
             <span>SEC-Accredited Firm</span>
