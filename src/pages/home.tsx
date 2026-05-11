@@ -1,5 +1,4 @@
-import { motion, AnimatePresence } from "framer-motion";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import { ArrowRight, ShieldCheck, TrendingUp, Users, BookOpen, ChevronLeft, ChevronRight } from "lucide-react";
@@ -43,18 +42,55 @@ const SLIDES = [
   },
 ];
 
+// Lightweight hook replacing whileInView
+function useFadeIn(options?: IntersectionObserverInit) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [visible, setVisible] = useState(false);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const obs = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) {
+        setVisible(true);
+        obs.disconnect();
+      }
+    }, { threshold: 0.15, ...options });
+    obs.observe(el);
+    return () => obs.disconnect();
+  }, []);
+  return { ref, visible };
+}
+
 export function Home() {
   const [current, setCurrent] = useState(0);
+  const [prevIdx, setPrevIdx] = useState<number | null>(null);
+  const [fading, setFading] = useState(false);
+
+  const goTo = (idx: number) => {
+    if (idx === current || fading) return;
+    setPrevIdx(current);
+    setFading(true);
+    setTimeout(() => {
+      setCurrent(idx);
+      setPrevIdx(null);
+      setFading(false);
+    }, 700);
+  };
 
   useEffect(() => {
     const timer = setInterval(() => {
-      setCurrent((prev) => (prev + 1) % SLIDES.length);
+      goTo((current + 1) % SLIDES.length);
     }, 5000);
     return () => clearInterval(timer);
-  }, []);
+  }, [current, fading]);
 
-  const prev = () => setCurrent((c) => (c - 1 + SLIDES.length) % SLIDES.length);
-  const next = () => setCurrent((c) => (c + 1) % SLIDES.length);
+  const prev = () => goTo((current - 1 + SLIDES.length) % SLIDES.length);
+  const next = () => goTo((current + 1) % SLIDES.length);
+
+  const trust = useFadeIn();
+  const features = useFadeIn();
+  const resources = useFadeIn();
+  const cta = useFadeIn();
 
   return (
     <main className="min-h-screen">
@@ -63,79 +99,80 @@ export function Home() {
         description="OO & Associates is a SEC-accredited CPA firm in the Philippines offering external audits, review & compilation, agreed-upon procedures, and accounting consultation. Precise expertise, human perspective."
         path="/"
       />
+
       {/* Hero Slider */}
       <section className="relative h-screen min-h-[600px] flex items-center pt-20 overflow-hidden">
 
-        {/* Slides */}
-        <AnimatePresence mode="sync">
-          <motion.div
-            key={current}
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 1 }}
+        {/* Outgoing slide fades out */}
+        {prevIdx !== null && (
+          <div
             className="absolute inset-0 z-0"
+            style={{ opacity: 0, transition: "opacity 0.7s ease" }}
           >
-            <img
-              src={SLIDES[current].img}
-              alt="Hero background"
-              className="w-full h-full object-cover object-center"
-            />
+            <img src={SLIDES[prevIdx].img} alt="" className="w-full h-full object-cover object-center" />
             <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/60 to-black/30" />
-          </motion.div>
-        </AnimatePresence>
+          </div>
+        )}
+
+        {/* Current slide fades in */}
+        <div
+          key={current}
+          className="absolute inset-0 z-0"
+          style={{
+            opacity: fading ? 0 : 1,
+            transition: "opacity 0.7s ease",
+          }}
+        >
+          <img
+            src={SLIDES[current].img}
+            alt="Hero background"
+            className="w-full h-full object-cover object-center"
+          />
+          <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/60 to-black/30" />
+        </div>
 
         {/* Content */}
         <div className="container mx-auto px-4 md:px-6 relative z-10">
           <div className="max-w-3xl">
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={current}
-                initial={{ opacity: 0, y: 30 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -20 }}
-                transition={{ duration: 0.6, ease: "easeOut" }}
-              >
-                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/20 text-primary-foreground border border-primary/30 text-sm font-medium mb-6">
-                  <span className="w-2 h-2 rounded-full bg-primary animate-pulse" />
-                  Trusted CPA Firm in the Philippines
-                </div>
-                <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold text-white leading-tight mb-6">
-                  {SLIDES[current].heading}
-                </h1>
-                <p className="text-lg md:text-xl text-white/80 mb-10 max-w-2xl leading-relaxed">
-                  {SLIDES[current].sub}
-                </p>
-                <div className="flex flex-wrap items-center gap-4">
-                  <Link href="/contact">
-                    <Button size="lg" className="rounded-full px-8 text-base font-semibold h-14" data-testid="btn-hero-contact">
-                      Schedule a Consultation
-                    </Button>
-                  </Link>
-                  <Link href="/services">
-                    <Button size="lg" variant="outline" className="rounded-full px-8 text-base font-semibold h-14 bg-white/10 text-white border-white/20 hover:bg-white/20 hover:text-white" data-testid="btn-hero-services">
-                      Explore Our Services <ArrowRight className="ml-2 h-4 w-4" />
-                    </Button>
-                  </Link>
-                </div>
-              </motion.div>
-            </AnimatePresence>
+            <div
+              key={current}
+              style={{
+                opacity: fading ? 0 : 1,
+                transform: fading ? "translateY(-20px)" : "translateY(0)",
+                transition: "opacity 0.6s ease, transform 0.6s ease",
+              }}
+            >
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/20 text-primary-foreground border border-primary/30 text-sm font-medium mb-6">
+                <span className="w-2 h-2 rounded-full bg-primary animate-pulse" />
+                Trusted CPA Firm in the Philippines
+              </div>
+              <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold text-white leading-tight mb-6">
+                {SLIDES[current].heading}
+              </h1>
+              <p className="text-lg md:text-xl text-white/80 mb-10 max-w-2xl leading-relaxed">
+                {SLIDES[current].sub}
+              </p>
+              <div className="flex flex-wrap items-center gap-4">
+                <Link href="/contact">
+                  <Button size="lg" className="rounded-full px-8 text-base font-semibold h-14" data-testid="btn-hero-contact">
+                    Schedule a Consultation
+                  </Button>
+                </Link>
+                <Link href="/services">
+                  <Button size="lg" variant="outline" className="rounded-full px-8 text-base font-semibold h-14 bg-white/10 text-white border-white/20 hover:bg-white/20 hover:text-white" data-testid="btn-hero-services">
+                    Explore Our Services <ArrowRight className="ml-2 h-4 w-4" />
+                  </Button>
+                </Link>
+              </div>
+            </div>
           </div>
         </div>
 
         {/* Prev / Next arrows */}
-        <button
-          onClick={prev}
-          aria-label="Previous slide"
-          className="absolute left-4 md:left-8 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full bg-white/10 hover:bg-white/25 border border-white/20 flex items-center justify-center text-white transition-colors"
-        >
+        <button onClick={prev} aria-label="Previous slide" className="absolute left-4 md:left-8 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full bg-white/10 hover:bg-white/25 border border-white/20 flex items-center justify-center text-white transition-colors">
           <ChevronLeft className="w-5 h-5" />
         </button>
-        <button
-          onClick={next}
-          aria-label="Next slide"
-          className="absolute right-4 md:right-8 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full bg-white/10 hover:bg-white/25 border border-white/20 flex items-center justify-center text-white transition-colors"
-        >
+        <button onClick={next} aria-label="Next slide" className="absolute right-4 md:right-8 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full bg-white/10 hover:bg-white/25 border border-white/20 flex items-center justify-center text-white transition-colors">
           <ChevronRight className="w-5 h-5" />
         </button>
 
@@ -144,7 +181,7 @@ export function Home() {
           {SLIDES.map((_, i) => (
             <button
               key={i}
-              onClick={() => setCurrent(i)}
+              onClick={() => goTo(i)}
               aria-label={`Go to slide ${i + 1}`}
               className={`h-2 rounded-full transition-all duration-300 ${
                 i === current ? "bg-primary w-8" : "bg-white/40 w-2 hover:bg-white/70"
@@ -157,205 +194,167 @@ export function Home() {
       {/* Trust Signals Section */}
       <section className="py-24 bg-background">
         <div className="container mx-auto px-4 md:px-6">
-          <div className="text-center max-w-3xl mx-auto mb-16">
-            <motion.h2 
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5 }}
-              className="text-3xl md:text-4xl font-bold mb-4"
-            >
-              Why Businesses Choose Us
-            </motion.h2>
-            <motion.p 
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: 0.1 }}
-              className="text-muted-foreground text-lg"
-            >
-              We combine decades of rigorous technical experience with a modern, client-centric approach to financial health.
-            </motion.p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {[
-              {
-                icon: <ShieldCheck className="h-8 w-8 text-primary" />,
-                title: "Uncompromising Integrity",
-                desc: "SEC-accredited and fully compliant with the highest standards of data privacy and professional ethics."
-              },
-              {
-                icon: <Users className="h-8 w-8 text-primary" />,
-                title: "Client-Centric Approach",
-                desc: "You are not just a ledger. We build long-term relationships based on deep understanding of your operational realities."
-              },
-              {
-                icon: <TrendingUp className="h-8 w-8 text-primary" />,
-                title: "Decades of Experience",
-                desc: "With 20+ years serving Philippine businesses across diverse industries, we bring strategic insight to every engagement."
-              }
-            ].map((feature, i) => (
-              <motion.div
-                key={i}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: i * 0.1 }}
-                className="bg-card p-8 rounded-2xl border border-border shadow-sm hover:shadow-md transition-shadow"
-              >
-                <div className="w-14 h-14 rounded-xl bg-primary/10 flex items-center justify-center mb-6">
-                  {feature.icon}
+          <div
+            ref={trust.ref}
+            style={{
+              opacity: trust.visible ? 1 : 0,
+              transform: trust.visible ? "translateY(0)" : "translateY(20px)",
+              transition: "opacity 0.6s ease, transform 0.6s ease",
+            }}
+          >
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+              {[
+                { value: "20+", label: "Years Experience" },
+                { value: "100+", label: "Active Clients" },
+                { value: "SEC", label: "Accredited" },
+                { value: "CPA", label: "Certified Team" },
+              ].map((stat, i) => (
+                <div key={i}>
+                  <div className="text-4xl font-bold text-primary mb-1">{stat.value}</div>
+                  <div className="text-sm font-medium text-muted-foreground">{stat.label}</div>
                 </div>
-                <h3 className="text-xl font-semibold mb-3">{feature.title}</h3>
-                <p className="text-muted-foreground leading-relaxed">{feature.desc}</p>
-              </motion.div>
-            ))}
+              ))}
+            </div>
           </div>
         </div>
       </section>
 
-      {/* Testimonial Disabled 
-      <section className="py-24 bg-muted/50">
+      {/* Features Section */}
+      <section className="py-24 bg-muted/30">
         <div className="container mx-auto px-4 md:px-6">
-          <motion.div 
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6"
+          <div
+            ref={features.ref}
+            style={{
+              opacity: features.visible ? 1 : 0,
+              transform: features.visible ? "translateY(0)" : "translateY(20px)",
+              transition: "opacity 0.5s ease, transform 0.5s ease",
+            }}
           >
-            <div className="max-w-2xl">
-              <h2 className="text-3xl md:text-4xl font-bold mb-4">Trusted by over 100+ satisfied clients.</h2>
-              <p className="text-muted-foreground text-lg">Hear from the business leaders who rely on our expertise.</p>
+            <div className="text-center max-w-3xl mx-auto mb-16">
+              <h2 className="text-3xl md:text-4xl font-bold mb-4">Why Businesses Choose Us</h2>
+              <p className="text-muted-foreground text-lg">
+                We combine decades of rigorous technical experience with a modern, client-centric approach to financial health.
+              </p>
             </div>
-            <div className="flex gap-8">
-              <div>
-                <div className="text-4xl font-bold text-primary mb-1">30+</div>
-                <div className="text-sm font-medium text-muted-foreground">Years Experience</div>
-              </div>
-              <div>
-                <div className="text-4xl font-bold text-primary mb-1">100+</div>
-                <div className="text-sm font-medium text-muted-foreground">Active Clients</div>
-              </div>
-            </div>
-          </motion.div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {[
-              {
-                quote: "OO & Associates completely transformed our financial reporting structure. They bring a level of clarity and precision that gave our board immense confidence during our recent expansion.",
-                name: "Maria Santos",
-                role: "CFO, Metro Logistics Inc."
-              },
-              {
-                quote: "What sets them apart is how much they care. They don't just audit our numbers; they take the time to explain the strategic implications. Truly a partner in our growth.",
-                name: "Carlos Reyes",
-                role: "Founder, TechSolutions PH"
-              },
-              {
-                quote: "Finding a CPA firm that is both technically rigorous and highly approachable is rare. Their team handles our complex compliance requirements with exceptional professionalism.",
-                name: "Elena Villanueva",
-                role: "Managing Director, Apex Retail Group"
-              }
-            ].map((testimonial, i) => (
-              <motion.div
-                key={i}
-                initial={{ opacity: 0, scale: 0.95 }}
-                whileInView={{ opacity: 1, scale: 1 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: i * 0.1 }}
-                className="bg-card p-8 rounded-2xl border border-border shadow-sm flex flex-col justify-between"
-              >
-                <div className="mb-8">
-                  <div className="flex gap-1 text-primary mb-6">
-                    {[1,2,3,4,5].map(star => <StarIcon key={star} />)}
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+              {[
+                {
+                  icon: <ShieldCheck className="h-8 w-8 text-primary" />,
+                  title: "Uncompromising Integrity",
+                  desc: "SEC-accredited and fully compliant with the highest standards of data privacy and professional ethics.",
+                },
+                {
+                  icon: <Users className="h-8 w-8 text-primary" />,
+                  title: "Client-Centric Approach",
+                  desc: "You are not just a ledger. We build long-term relationships based on deep understanding of your operational realities.",
+                },
+                {
+                  icon: <TrendingUp className="h-8 w-8 text-primary" />,
+                  title: "Decades of Experience",
+                  desc: "With 20+ years serving Philippine businesses across diverse industries, we bring strategic insight to every engagement.",
+                },
+              ].map((feature, i) => (
+                <div
+                  key={i}
+                  className="bg-card p-8 rounded-2xl border border-border shadow-sm hover:shadow-md transition-shadow"
+                  style={{
+                    opacity: features.visible ? 1 : 0,
+                    transform: features.visible ? "translateY(0)" : "translateY(30px)",
+                    transition: `opacity 0.5s ease ${i * 0.1}s, transform 0.5s ease ${i * 0.1}s`,
+                  }}
+                >
+                  <div className="w-14 h-14 rounded-xl bg-primary/10 flex items-center justify-center mb-6">
+                    {feature.icon}
                   </div>
-                  <p className="text-foreground/80 leading-relaxed italic">"{testimonial.quote}"</p>
+                  <h3 className="text-xl font-semibold mb-3">{feature.title}</h3>
+                  <p className="text-muted-foreground leading-relaxed">{feature.desc}</p>
                 </div>
-                <div>
-                  <h4 className="font-semibold">{testimonial.name}</h4>
-                  <p className="text-sm text-muted-foreground">{testimonial.role}</p>
-                </div>
-              </motion.div>
-            ))}
+              ))}
+            </div>
           </div>
         </div>
-      </section> */}
+      </section>
 
       {/* Resources Teaser */}
       <section className="py-24 bg-background">
         <div className="container mx-auto px-4 md:px-6">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6"
+          <div
+            ref={resources.ref}
+            style={{
+              opacity: resources.visible ? 1 : 0,
+              transform: resources.visible ? "translateY(0)" : "translateY(20px)",
+              transition: "opacity 0.6s ease, transform 0.6s ease",
+            }}
           >
-            <div>
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 text-primary text-sm font-semibold mb-4">
-                <BookOpen className="w-4 h-4" />
-                From Our Experts
+            <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
+              <div>
+                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 text-primary text-sm font-semibold mb-4">
+                  <BookOpen className="w-4 h-4" />
+                  From Our Experts
+                </div>
+                <h2 className="text-3xl md:text-4xl font-bold mb-3">Tax Tips & Accounting Insights</h2>
+                <p className="text-muted-foreground text-lg max-w-xl">
+                  Expert guidance on Philippine tax compliance, audit preparation, and sound financial management.
+                </p>
               </div>
-              <h2 className="text-3xl md:text-4xl font-bold mb-3">Tax Tips & Accounting Insights</h2>
-              <p className="text-muted-foreground text-lg max-w-xl">
-                Expert guidance on Philippine tax compliance, audit preparation, and sound financial management.
-              </p>
+              <Link href="/resources">
+                <Button variant="outline" className="rounded-full px-6 shrink-0">
+                  View All Articles <ArrowRight className="ml-2 h-4 w-4" />
+                </Button>
+              </Link>
             </div>
-            <Link href="/resources">
-              <Button variant="outline" className="rounded-full px-6 shrink-0">
-                View All Articles <ArrowRight className="ml-2 h-4 w-4" />
-              </Button>
-            </Link>
-          </motion.div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {[
-              {
-                category: "Tax Planning",
-                title: "Year-End Tax Checklist for Philippine SMEs",
-                excerpt: "Essential steps every small and medium enterprise should complete before the fiscal year closes to minimize liability and avoid BIR penalties.",
-                slug: "year-end-tax-checklist-philippine-smes",
-                readTime: "6 min read"
-              },
-              {
-                category: "Audit Preparation",
-                title: "How to Prepare Your Business for an External Audit",
-                excerpt: "A practical, step-by-step guide to organizing your financial records, internal controls, and documentation before your auditors arrive.",
-                slug: "how-to-prepare-for-external-audit",
-                readTime: "8 min read"
-              },
-              {
-                category: "Accounting Advice",
-                title: "Understanding the New PFRS for SMEs Updates",
-                excerpt: "Key changes to Philippine Financial Reporting Standards affecting small and medium entities and what they mean for your financial statements.",
-                slug: "pfrs-for-smes-updates-2025",
-                readTime: "7 min read"
-              }
-            ].map((article, i) => (
-              <motion.div
-                key={i}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: i * 0.1 }}
-              >
-                <Link href={`/resources/${article.slug}`}>
-                  <div className="group bg-card border border-border rounded-2xl overflow-hidden hover:shadow-lg transition-all duration-300 h-full flex flex-col cursor-pointer">
-                    <div className="p-7 flex flex-col flex-1">
-                      <span className="text-xs font-bold uppercase tracking-widest text-primary mb-3">{article.category}</span>
-                      <h3 className="text-lg font-bold mb-3 group-hover:text-primary transition-colors leading-snug">{article.title}</h3>
-                      <p className="text-muted-foreground text-sm leading-relaxed flex-1">{article.excerpt}</p>
-                      <div className="flex items-center gap-2 mt-5 pt-5 border-t border-border">
-                        <span className="text-xs text-muted-foreground">{article.readTime}</span>
-                        <span className="text-xs text-muted-foreground ml-auto group-hover:text-primary transition-colors flex items-center gap-1">
-                          Read article <ArrowRight className="w-3 h-3" />
-                        </span>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              {[
+                {
+                  category: "Tax Planning",
+                  title: "Year-End Tax Checklist for Philippine SMEs",
+                  excerpt: "Essential steps every small and medium enterprise should complete before the fiscal year closes to minimize liability and avoid BIR penalties.",
+                  slug: "year-end-tax-checklist-philippine-smes",
+                  readTime: "6 min read",
+                },
+                {
+                  category: "Audit Preparation",
+                  title: "How to Prepare Your Business for an External Audit",
+                  excerpt: "A practical, step-by-step guide to organizing your financial records, internal controls, and documentation before your auditors arrive.",
+                  slug: "how-to-prepare-for-external-audit",
+                  readTime: "8 min read",
+                },
+                {
+                  category: "Accounting Advice",
+                  title: "Understanding the New PFRS for SMEs Updates",
+                  excerpt: "Key changes to Philippine Financial Reporting Standards affecting small and medium entities and what they mean for your financial statements.",
+                  slug: "pfrs-for-smes-updates-2025",
+                  readTime: "7 min read",
+                },
+              ].map((article, i) => (
+                <div
+                  key={i}
+                  style={{
+                    opacity: resources.visible ? 1 : 0,
+                    transform: resources.visible ? "translateY(0)" : "translateY(30px)",
+                    transition: `opacity 0.5s ease ${i * 0.1}s, transform 0.5s ease ${i * 0.1}s`,
+                  }}
+                >
+                  <Link href={`/resources/${article.slug}`}>
+                    <div className="group bg-card border border-border rounded-2xl overflow-hidden hover:shadow-lg transition-all duration-300 h-full flex flex-col cursor-pointer">
+                      <div className="p-7 flex flex-col flex-1">
+                        <span className="text-xs font-bold uppercase tracking-widest text-primary mb-3">{article.category}</span>
+                        <h3 className="text-lg font-bold mb-3 group-hover:text-primary transition-colors leading-snug">{article.title}</h3>
+                        <p className="text-muted-foreground text-sm leading-relaxed flex-1">{article.excerpt}</p>
+                        <div className="flex items-center gap-2 mt-5 pt-5 border-t border-border">
+                          <span className="text-xs text-muted-foreground">{article.readTime}</span>
+                          <span className="text-xs text-muted-foreground ml-auto group-hover:text-primary transition-colors flex items-center gap-1">
+                            Read article <ArrowRight className="w-3 h-3" />
+                          </span>
+                        </div>
                       </div>
                     </div>
-                  </div>
-                </Link>
-              </motion.div>
-            ))}
+                  </Link>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
       </section>
@@ -364,11 +363,14 @@ export function Home() {
       <section className="py-24 relative overflow-hidden">
         <div className="absolute inset-0 bg-primary/5 dark:bg-primary/10" />
         <div className="container mx-auto px-4 md:px-6 relative z-10">
-          <motion.div 
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
+          <div
+            ref={cta.ref}
             className="max-w-4xl mx-auto text-center bg-card p-12 md:p-16 rounded-3xl border border-border shadow-xl"
+            style={{
+              opacity: cta.visible ? 1 : 0,
+              transform: cta.visible ? "translateY(0)" : "translateY(30px)",
+              transition: "opacity 0.6s ease, transform 0.6s ease",
+            }}
           >
             <h2 className="text-3xl md:text-5xl font-bold mb-6">Ready to secure your financial future?</h2>
             <p className="text-xl text-muted-foreground mb-10 max-w-2xl mx-auto">
@@ -379,7 +381,7 @@ export function Home() {
                 Contact Our Partners
               </Button>
             </Link>
-          </motion.div>
+          </div>
         </div>
       </section>
     </main>
