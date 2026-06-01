@@ -114,7 +114,7 @@ export function CookieConsent() {
             </div>
 
             <p className="text-sm text-muted-foreground mb-3 leading-relaxed">
-              We use cookies and similar technologies to improve your experience, analyse site traffic, and enable our Facebook chat. Your data is handled with strict confidentiality.
+              We use cookies and similar technologies to improve your experience, analyze site traffic, and enable our Facebook chat. Your data is handled with strict confidentiality.
             </p>
 
             {/* Details panel — CSS height transition */}
